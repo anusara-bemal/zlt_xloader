@@ -3,7 +3,7 @@ title: Changelog
 description: Release history and notable changes to zlt_xloader.
 order: 31
 section: Project
-updated: "2026-11-20"
+updated: "2026-11-21"
 ---
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The source of truth is `CHANGELOG.md` in the repository.
@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Added
 
+- `data-continuous` command to keep the Data Management usage counter continuous instead of resetting it monthly, with `--interval` and `--remove` options and `/etc/rc` persistence.
 - Professional repository structure: `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue forms, pull-request template and changelog.
 - Tag-triggered release workflow with GoReleaser, producing checksummed archives for Linux, Windows and macOS.
 - Centralised build metadata in `internal/buildinfo`, injected by the Makefile and GoReleaser; `zlt_xloader version` now reports version, commit and date.

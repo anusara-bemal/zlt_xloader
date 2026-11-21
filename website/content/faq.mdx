@@ -3,7 +3,7 @@ title: FAQ
 description: Common questions about legality, safety, compatibility and troubleshoot
 order: 23
 section: Guides
-updated: "2026-11-20"
+updated: "2026-11-21"
 ---
 
 ## Is this legal?
@@ -29,6 +29,10 @@ Tozed's web API differs from the one used by ZTE ONU tools. This project targets
 ## Does telnet stay on after a reboot?
 
 No. `telnet` starts a runtime-only daemon. Use `persist` to start telnet and SSH at every boot, or rerun `telnet` after each restart.
+
+## Can I stop the monthly data-counter reset?
+
+Yes. `data-continuous` keeps the NVRAM `date_month` marker aligned with the router's current month, so the Data Management "Used" figure accumulates instead of returning to 0 MB on the 1st. Use `data-continuous --remove` to undo it. Note that `optimize` takes a different approach — it disables the data cap outright. See the [command reference](/docs/commands-unlock/#data-continuous).
 
 ## Can you add support for my firmware variant?
 

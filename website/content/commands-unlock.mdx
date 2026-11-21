@@ -1,10 +1,10 @@
 ---
 title: Unlock & optimise
-description: unlock, unhide and optimize — removing carrier-imposed restrictions and tuning the connection.
+description: unlock, unhide, optimize and data-continuous — removing carrier-imposed restrictions and tuning the connection.
 order: 12
 section: Command reference
 label: Unlock & optimise
-updated: "2026-11-20"
+updated: "2026-11-21"
 ---
 
 import Command from '../../components/Command.astro';
@@ -69,4 +69,38 @@ import Callout from '../../components/Callout.astro';
   Carrier-core latency from CGNAT or roaming cannot be changed from the router. On the
   reference device the RF link was already healthy (Band 3, 20 MHz, SINR around 19 dB),
   so remaining latency was in the operator's network rather than the air interface.
+</Callout>
+
+<Command
+  name="data-continuous"
+  tag="mutating"
+  syntax="./zlt_xloader --dry-run=false --yes data-continuous"
+  flags={[
+    { flag: '--interval', description: 'Cron sync interval in minutes, 1-59 (default 1).' },
+    { flag: '--remove', description: 'Uninstall the hook and restore monthly reset.' },
+  ]}
+>
+  <p>
+    The <strong>Data Management</strong> page zeroes its "Used" figure on the 1st of
+    every month. The firmware keeps the counters <code>monthly_tx_bytes</code>,
+    <code>monthly_rx_bytes</code> and <code>monthly_time</code> next to the NVRAM marker
+    <code>date_month</code>, and clears them when that marker no longer matches the
+    current month. This command installs a small cron script that keeps
+    <code>date_month</code> equal to the router's current month, and persists it through
+    <code>/etc/rc</code>, so the counter accumulates continuously. The configured data-plan
+    size and reminder thresholds are not changed.
+  </p>
+  <p>
+    It also prints the current counters before writing. Verify with
+    <code>nv get date_month</code> over a shell and by comparing the "Used" value across a
+    month boundary. Unlike <code>optimize</code>, which disables the data cap entirely,
+    this command keeps the cap but measures it cumulatively.
+  </p>
+</Command>
+
+<Callout type="warn" title="Firmware-dependent workaround">
+  The monthly reset itself is implemented in the firmware binary, not in the web UI.
+  Keeping <code>date_month</code> aligned with the system month is inferred from the NVRAM
+  layout, so confirm the result on your own device. Use
+  <code>data-continuous --remove</code> to restore the factory behaviour.
 </Callout>

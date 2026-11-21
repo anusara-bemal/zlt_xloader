@@ -98,6 +98,7 @@ a public issue.
 | `persist` | Make telnet (23) and SSH (22) start automatically at every boot. |
 | `unhide` | Reveal UI pages/features hidden by the carrier firmware. |
 | `optimize` | Show RF diagnostics and tune DNS / remove data-cap throttling. |
+| `data-continuous` | Keep the Data Management usage counter continuous by stopping its monthly reset. |
 | `shell` | Interactive root shell over telnet or SSH (`--ssh`), or run one command / AT command. |
 | `status` | Device, SIM, lock, signal and NVRAM status. |
 | `power` | Reboot or power off the router. |
@@ -281,6 +282,35 @@ data-volume cap and quota alerts off, QoS off, and no band lock.
 Carrier-core latency (CGNAT / roaming) cannot be changed from the router. On
 this device the RF link was already healthy (Band 3, 20 MHz, SINR ~19 dB),
 so remaining latency is in the operator's network, not the air interface.
+
+### 2c-5. Keep the data-use counter continuous
+
+```bash
+# Preview the change and the current counters
+./zlt_xloader data-continuous --target 192.168.1.1
+
+# Apply it (or add --remove to restore monthly reset)
+./zlt_xloader --dry-run=false --yes data-continuous --target 192.168.1.1
+```
+
+The **Data Management** page resets its "Used" figure to 0 MB on the 1st of
+every month. The firmware keeps the counters (`monthly_tx_bytes`,
+`monthly_rx_bytes`, `monthly_time`) next to the NVRAM marker `date_month`, and
+clears them whenever that marker no longer matches the current month. This
+command installs a small cron script that keeps `date_month` equal to the
+router's current month, and persists it through `/etc/rc`, so the counter
+accumulates continuously. The configured data-plan size and reminder
+thresholds are left untouched.
+
+Options: `--interval <1-59>` changes the cron interval in minutes (default 1);
+`--remove` uninstalls the hook and restores the normal monthly reset. Verify
+with `nv get date_month` over a shell and by comparing the "Used" value across
+a month boundary — the reset logic lives in the firmware binary, not in the
+web UI, so this workaround is firmware-dependent.
+
+Note: `optimize` instead **disables** the data cap completely
+(`data_volume_limit_switch=0`). Use `data-continuous` when you want to keep a
+cap but have it measured cumulatively rather than per calendar month.
 
 ### 2d. Shell, status, power, SMS, USSD and file export
 

@@ -250,6 +250,7 @@ function pageShell(title, description, canonical, body, depth) {
         { '@type': 'Question', name: 'Is it legal to use zlt_xloader?', acceptedAnswer: { '@type': 'Answer', text: 'Only for lawful research on devices you own or are authorised to test.' } },
         { '@type': 'Question', name: 'Does it change my router by default?', acceptedAnswer: { '@type': 'Answer', text: 'No. Mutating commands default to dry-run and destructive operations require confirmation.' } },
         { '@type': 'Question', name: 'Does telnet persist after a reboot?', acceptedAnswer: { '@type': 'Answer', text: 'No. Use the persist command to start telnet and SSH at every boot.' } },
+        { '@type': 'Question', name: 'Can I stop the monthly data-counter reset?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The data-continuous command keeps the NVRAM date_month marker aligned with the current month so the usage counter accumulates; use --remove to restore the monthly reset.' } },
       ],
     });
   }

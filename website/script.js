@@ -21,6 +21,7 @@
     { name: 'unlock', group: 'shell', summary: 'Clear carrier PLMN, band and SIM locks with an NVRAM backup.', syntax: './zlt_xloader --dry-run=false --yes unlock', doc: 'commands-unlock.html#unlock' },
     { name: 'unhide', group: 'shell', summary: 'Reveal UI pages and flags hidden by the carrier firmware.', syntax: './zlt_xloader --dry-run=false --yes unhide', doc: 'commands-unlock.html#unhide' },
     { name: 'optimize', group: 'shell', summary: 'Show RF diagnostics and apply DNS, cap and QoS settings.', syntax: './zlt_xloader --dry-run=false --yes optimize', doc: 'commands-unlock.html#optimize' },
+    { name: 'data-continuous', group: 'shell', summary: 'Keep the Data Management usage counter continuous (no monthly reset).', syntax: './zlt_xloader --dry-run=false --yes data-continuous', doc: 'commands-unlock.html#data-continuous' },
     { name: 'power', group: 'shell', summary: 'Reboot or power off the device; confirmation required.', syntax: './zlt_xloader --dry-run=false --yes power reboot', doc: 'commands-advanced.html#messaging-and-power' },
 
     { name: 'tr069-exploit', group: 'tr069', summary: 'Local ACS simulator that answers Inform and pushes RPCs.', syntax: './zlt_xloader tr069-exploit --rpc set-params --param <name> --value <url>', doc: 'commands-advanced.html#tr069-exploit' },

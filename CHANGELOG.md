@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `data-continuous` command: keeps the NVRAM `date_month` marker in sync with
+  the router's current month so the Data Management usage counter accumulates
+  continuously instead of resetting every month; includes `--interval` and
+  `--remove` flags and persists through `/etc/rc`.
 - Professional repository structure: `SECURITY.md`, `CONTRIBUTING.md`,
   `CODE_OF_CONDUCT.md`, issue forms, pull-request template and changelog.
 - Tag-triggered release workflow with GoReleaser, producing checksummed
